@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>NanimeX</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="splash-screen">
+        <div class="splash-content">
+            <div class="splash-logo">
+                <div class="logo-icon">N</div>
+            </div>
+            <h1 class="splash-title">NanimeX</h1>
+            <p class="splash-subtitle">Anime Streaming</p>
+            <div class="splash-loader">
+                <div class="loader-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Screen -->
+    <div id="auth-screen" class="screen hidden">
+        <div class="auth-container">
+            <div class="auth-logo">N</div>
+            <h2 class="auth-title">NanimeX</h2>
+            <p class="auth-subtitle">Masuk untuk melanjutkan</p>
+            
+            <div class="auth-form">
+                <input type="email" id="email-input" placeholder="Email" class="auth-input">
+                <input type="password" id="password-input" placeholder="Password" class="auth-input">
+                <button id="login-btn" class="auth-btn primary">Masuk</button>
+                <button id="google-btn" class="auth-btn google">
+                    <svg width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="currentColor" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="currentColor" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="currentColor" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                    Google
+                </button>
+            </div>
+            
+            <p class="auth-footer">Belum punya akun? <span id="register-link">Daftar</span></p>
+            
+            <!-- Owner Access -->
+            <div class="owner-access" onclick="showOwnerLogin()">
+                👑 Owner Access
+            </div>
+        </div>
+    </div>
+
+    <!-- Owner Login Modal -->
+    <div id="owner-login-modal" class="modal hidden">
+        <div class="modal-content small">
+            <h3>👑 Owner Login</h3>
+            <input type="password" id="owner-code-input" placeholder="Kode Owner" maxlength="10">
+            <button class="btn-primary" onclick="verifyOwner()">Masuk</button>
+            <button class="btn-text" onclick="closeModal('owner-login-modal')">Batal</button>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="main-app" class="screen hidden">
+        <div class="ios-header">
+            <div class="header-time" id="header-time">12:00</div>
+            <div class="header-icons">
+                <span>📶</span>
+                <span>🔋</span>
+            </div>
+        </div>
+
+        <div class="content-area" id="content-area">
+            <!-- Home -->
+            <div id="home-screen" class="page active">
+                <div class="page-header">
+                    <h1>Beranda</h1>
+                    <div class="header-avatar" onclick="navigateTo('profile')">
+                        <img id="header-avatar-img" src="https://api.dicebear.com/7.x/avataaars/svg?seed=user" alt="">
+                    </div>
+                </div>
+                
+                <div class="stories-container">
+                    <div class="story-item">
+                        <div class="story-avatar add-story">+</div>
+                        <span>Tambah</span>
+                    </div>
+                    <div class="story-item">
+                        <div class="story-avatar live">LIVE</div>
+                        <span>Live</span>
+                    </div>
+                    <div class="story-item">
+                        <div class="story-avatar"><img src="https://api.dicebear.com/7.x/avataaars/svg?seed=1" alt=""></div>
+                        <span>User1</span>
+                    </div>
+                    <div class="story-item">
+                        <div class="story-avatar"><img src="https://api.dicebear.com/7.x/avataaars/svg?seed=2" alt=""></div>
+                        <span>User2</span>
+                    </div>
+                </div>
+
+                <div class="section-title">Anime Terbaru</div>
+                <div class="anime-grid" id="anime-grid"></div>
+            </div>
+
+            <!-- Search -->
+            <div id="search-screen" class="page">
+                <div class="search-header">
+                    <div class="search-bar">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                        <input type="text" placeholder="Cari anime..." id="search-input">
+                    </div>
+                </div>
+                <div class="search-results" id="search-results"></div>
+            </div>
+
+            <!-- Shop -->
+            <div id="shop-screen" class="page">
+                <div class="page-header">
+                    <h1>Toko</h1>
+                </div>
+                
+                <div class="coin-display">
+                    <div class="coin-icon">🪙</div>
+                    <div class="coin-amount" id="user-coins">0</div>
+                    <div class="coin-label">Koin</div>
+                </div>
+
+                <div class="section-title">Topup</div>
+                <div class="topup-grid">
+                    <div class="topup-card" data-amount="5000" data-price="5000">
+                        <div class="topup-coins">5.000</div>
+                        <div class="topup-price">Rp 5.000</div>
+                    </div>
+                    <div class="topup-card" data-amount="10000" data-price="10000">
+                        <div class="topup-coins">10.000</div>
+                        <div class="topup-price">Rp 10.000</div>
+                    </div>
+                    <div class="topup-card" data-amount="20000" data-price="20000">
+                        <div class="topup-coins">20.000</div>
+                        <div class="topup-price">Rp 20.000</div>
+                    </div>
+                    <div class="topup-card" data-amount="50000" data-price="50000">
+                        <div class="topup-coins">50.000</div>
+                        <div class="topup-price">Rp 50.000</div>
+                    </div>
+                </div>
+
+                <div class="section-title">Item Shop</div>
+                <div class="shop-items" id="shop-items"></div>
+            </div>
+
+            <!-- Profile -->
+            <div id="profile-screen" class="page">
+                <div class="profile-header">
+                    <div class="profile-avatar-container">
+                        <div class="profile-frame" id="profile-frame"></div>
+                        <div class="profile-avatar">
+                            <img id="profile-avatar-img" src="https://api.dicebear.com/7.x/avataaars/svg?seed=user" alt="">
+                        </div>
+                        <div class="profile-level" id="profile-level">Lv 1</div>
+                    </div>
+                    <h2 class="profile-name" id="profile-name">User</h2>
+                    <p class="profile-bio" id="profile-bio">Bio belum diatur</p>
+                    
+                    <div class="profile-stats">
+                        <div class="stat">
+                            <div class="stat-value" id="stat-xp">0</div>
+                            <div class="stat-label">XP</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value" id="stat-coins">0</div>
+                            <div class="stat-label">Koin</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value" id="stat-level">1</div>
+                            <div class="stat-label">Level</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-menu">
+                    <div class="menu-item" onclick="navigateTo('shop')">
+                        <span>🛒</span>
+                        <span>Toko</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+                    </div>
+                    <div class="menu-item" onclick="logout()">
+                        <span>🚪</span>
+                        <span>Keluar</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Owner Panel -->
+            <div id="owner-screen" class="page">
+                <div class="page-header">
+                    <h1>👑 Owner Panel</h1>
+                </div>
+                
+                <div class="owner-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="owner-total-users">0</div>
+                            <div class="stat-label">Users</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🪙</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="owner-total-coins">0</div>
+                            <div class="stat-label">Total Coin</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="owner-revenue">0</div>
+                            <div class="stat-label">Pendapatan</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-title">Menu Owner</div>
+                <div class="profile-menu">
+                    <div class="menu-item" onclick="showOwnerPage('users')">
+                        <span>👥</span>
+                        <span>Kelola Users</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+                    </div>
+                    <div class="menu-item" onclick="showOwnerPage('anime')">
+                        <span>🎬</span>
+                        <span>Kelola Anime</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+                    </div>
+                    <div class="menu-item" onclick="showOwnerPage('broadcast')">
+                        <span>📢</span>
+                        <span>Broadcast</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+                    </div>
+                    <div class="menu-item" onclick="exitOwner()">
+                        <span>🔙</span>
+                        <span>Exit Owner Mode</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Owner Users Page -->
+            <div id="owner-users-page" class="page">
+                <div class="page-header">
+                    <button class="back-btn" onclick="backToOwner()">←</button>
+                    <h1>Kelola Users</h1>
+                </div>
+                <div class="search-box">
+                    <input type="text" id="owner-search-user" placeholder="Cari user..." onkeyup="searchOwnerUsers()">
+                </div>
+                <div class="users-list" id="owner-users-list"></div>
+            </div>
+
+            <!-- Owner Anime Page -->
+            <div id="owner-anime-page" class="page">
+                <div class="page-header">
+                    <button class="back-btn" onclick="backToOwner()">←</button>
+                    <h1>Kelola Anime</h1>
+                    <button class="btn-small" onclick="showAddAnime()">+</button>
+                </div>
+                <div class="anime-list" id="owner-anime-list"></div>
+            </div>
+
+            <!-- Owner Broadcast Page -->
+            <div id="owner-broadcast-page" class="page">
+                <div class="page-header">
+                    <button class="back-btn" onclick="backToOwner()">←</button>
+                    <h1>Broadcast</h1>
+                </div>
+                <textarea id="broadcast-text" placeholder="Pesan ke semua user..."></textarea>
+                <button class="btn-primary" onclick="sendBroadcast()" style="margin-top: 15px; width: 100%;">Kirim Broadcast</button>
+            </div>
+        </div>
+
+        <!-- Tab Bar -->
+        <div class="tab-bar" id="tab-bar">
+            <div class="tab-item active" data-page="home" onclick="navigateTo('home')">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                <span>Beranda</span>
+            </div>
+            <div class="tab-item" data-page="search" onclick="navigateTo('search')">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                <span>Cari</span>
+            </div>
+            <div class="tab-item" data-page="shop" onclick="navigateTo('shop')">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+                <span>Toko</span>
+            </div>
+            <div class="tab-item" data-page="profile" onclick="navigateTo('profile')">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                <span>Profil</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- QR Payment Modal -->
+    <div id="qr-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Scan untuk Bayar</h3>
+                <button class="modal-close" onclick="closeModal('qr-modal')">×</button>
+            </div>
+            <div class="payment-info">
+                <div class="payment-amount">Rp <span id="payment-amount">0</span></div>
+                <div class="payment-coins">+ <span id="payment-coins">0</span> Koin</div>
+            </div>
+            
+            <div class="qr-tabs">
+                <button class="qr-tab active" onclick="switchQR('dana')">DANA</button>
+                <button class="qr-tab" onclick="switchQR('gopay')">Gopay</button>
+            </div>
+            
+            <div class="qr-container">
+                <img id="qr-image" src="" alt="QR Code" class="qr-image">
+                <p class="qr-instruction">Scan dengan <span id="qr-app">DANA</span></p>
+            </div>
+            
+            <button id="confirm-payment-btn" class="confirm-btn" onclick="confirmPayment()">
+                ✅ Sudah Bayar
+            </button>
+            
+            <div id="payment-loading" class="payment-loading hidden">
+                <div class="loading-spinner"></div>
+                <p>Memverifikasi...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit User Modal (Owner) -->
+    <div id="edit-user-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Edit User</h3>
+            <input type="number" id="edit-coins" placeholder="Coins">
+            <input type="number" id="edit-xp" placeholder="XP">
+            <input type="number" id="edit-level" placeholder="Level">
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="closeModal('edit-user-modal')">Batal</button>
+                <button class="btn-primary" onclick="saveUserEdit()">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Anime Modal (Owner) -->
+    <div id="add-anime-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Tambah Anime</h3>
+            <input type="text" id="new-anime-title" placeholder="Judul">
+            <input type="text" id="new-anime-cover" placeholder="URL Cover">
+            <input type="text" id="new-anime-episode" placeholder="Episode">
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="closeModal('add-anime-modal')">Batal</button>
+                <button class="btn-primary" onclick="addNewAnime()">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden">
+        <span id="toast-message"></span>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
